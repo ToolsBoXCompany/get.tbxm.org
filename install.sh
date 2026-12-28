@@ -907,6 +907,13 @@ EXPECTED_DIGEST="${PICK_FIELDS[3]:-}"
 validate_download_url "$URL"
 validate_asset_name "$ASSET_NAME"
 
+if [ -n "${UPDATE:-}" ] && [ -n "$INSTALLED_VERSION" ] && \
+   [ "$(pretty_version "$INSTALLED_VERSION")" = "$(pretty_version "$TAG")" ]; then
+  ui_success "ToolsBoxApp ${INSTALLED_VERSION} is already the latest version"
+  ui_outro "Done"
+  exit 0
+fi
+
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/toolsboxapp-install-XXXXXX")"
 FILE="$TMP/package$EXT"
 
